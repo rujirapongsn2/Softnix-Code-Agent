@@ -1,7 +1,7 @@
 [project]
-name = "mistral-vibe"
+name = "softnix-code-agent"
 version = "2.0.1"
-description = "Minimal CLI coding agent by Mistral"
+description = "CLI coding agent with OpenAI API support - forked from Mistral Vibe"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
@@ -10,9 +10,11 @@ keywords = [
     "ai",
     "cli",
     "coding-assistant",
+    "openai",
     "mistral",
     "llm",
     "developer-tools",
+    "softnix",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -32,6 +34,7 @@ dependencies = [
     "httpx>=0.28.1",
     "mcp>=1.14.0",
     "mistralai==1.9.11",
+    "openai>=1.45.0",
     "pexpect>=4.9.0",
     "packaging>=24.1",
     "pydantic>=2.12.4",
@@ -49,10 +52,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mistralai/mistral-vibe"
-Repository = "https://github.com/mistralai/mistral-vibe"
-Issues = "https://github.com/mistralai/mistral-vibe/issues"
-Documentation = "https://github.com/mistralai/mistral-vibe#readme"
+Homepage = "https://github.com/softnix/softnix-code-agent"
+Repository = "https://github.com/softnix/softnix-code-agent"
+Issues = "https://github.com/softnix/softnix-code-agent/issues"
+Documentation = "https://github.com/softnix/softnix-code-agent#readme"
 
 
 [build-system]
@@ -63,17 +66,17 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
-include = ["vibe/"]
+include = ["softnix_code_agent/"]
 
 
 [project.scripts]
-vibe = "vibe.cli.entrypoint:main"
-vibe-acp = "vibe.acp.entrypoint:main"
+softnix-agent = "softnix_code_agent.cli.entrypoint:main"
+softnix-agent-acp = "softnix_code_agent.acp.entrypoint:main"
 
 
 [tool.uv]
 package = true
-required-version = ">=0.8.0"
+required-version = ">=0.6.0"
 
 
 [dependency-groups]
@@ -139,7 +142,7 @@ ignore = ["D203", "D205", "D213", "ANN401", "PLR6301"]
 ban-relative-imports = "all"
 
 [tool.ruff.lint.isort]
-known-first-party = ["vibe"]
+known-first-party = ["softnix_code_agent"]
 force-sort-within-sections = true
 split-on-trailing-comma = true
 combine-as-imports = true
